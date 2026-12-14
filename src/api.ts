@@ -32,8 +32,23 @@ const bodyProperties = {
   timeoutMs: { type: 'number' }
 } as const;
 
+export const PORT = Number(process.env.PORT) || 3000;
+
+// A web page can point its own domain at 127.0.0.1 (DNS rebinding) and then
+// call this server as if same-origin. Its requests carry that domain in the
+// Host header, so only answer requests addressed to this machine by name.
+const LOCAL_HOSTS = new Set(
+  ['127.0.0.1', 'localhost', '[::1]'].map((name) => `${name}:${PORT}`)
+);
+
 // No CORS: web pages open in a browser must not be able to call this server.
 export const fastify = Fastify({ logger: process.env.NODE_ENV !== 'test' });
+
+fastify.addHook('onRequest', async (request, reply) => {
+  if (!LOCAL_HOSTS.has(request.host.toLowerCase())) {
+    return reply.code(403).send({ error: 'Only local requests are allowed.' });
+  }
+});
 
 fastify.post<{ Body: RenderApiRequest }>(
   '/render',

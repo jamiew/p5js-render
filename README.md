@@ -49,7 +49,7 @@ For seamless loops, animate from `window.p5Render.progress`, which runs from 0 u
 
 `pnpm start` runs a small HTTP server on `http://127.0.0.1:3000`. `POST /render` takes a JSON body with `code`, `width`, `height`, `frameRate` and `durationSeconds` and returns the frames as base64 images. `GET /health` reports that it is up. Set `PORT` to change the port.
 
-It is for local use only and is not safe to expose. Anyone who can reach it can run any sketch code on your machine, including heavy renders and scripts loaded from anywhere on the web. It has no login and no rate limit. Leave `HOST` unset so it only listens on your own machine.
+It is for local use only and is not safe to expose. Anyone who can reach it can run any sketch code on your machine, including heavy renders and scripts loaded from anywhere on the web. It has no login and no rate limit. Leave `HOST` unset so it only listens on your own machine. It also refuses requests whose `Host` header is not `127.0.0.1`, `localhost` or `[::1]` with its port, so web pages cannot reach it through DNS rebinding.
 
 ## Gallery
 
