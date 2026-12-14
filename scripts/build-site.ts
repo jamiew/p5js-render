@@ -64,7 +64,7 @@ const FAQ: { question: string; answer: string }[] = [
   {
     question: 'How is p5js-render different from p5.capture or CCapture?',
     answer:
-      'p5.capture and CCapture record inside your browser tab. p5js-render runs from the command line, a Node API or an HTTP server, so it suits batch renders, CI and servers, and it keeps stateful sketches exact by drawing every frame in order.'
+      'p5.capture and CCapture record inside your browser tab. p5js-render runs on your machine from the command line, a Node API or a local HTTP server, so it suits batch renders and CI, and it keeps stateful sketches exact by drawing every frame in order.'
   }
 ];
 
@@ -451,7 +451,7 @@ function llmsTxt(items: SiteItem[]): string {
 
 > ${DESCRIPTION}
 
-p5js-render is an open-source TypeScript tool (MIT license) with a CLI, a Node API and an HTTP API. It loads a p5.js sketch in headless Chromium through Playwright, seeds Math.random, replaces the clock so millis(), deltaTime and Date follow the frame number, draws every frame in order, encodes frames in a worker pool and streams them into ffmpeg.
+p5js-render is an open-source TypeScript tool (MIT license) with a CLI, a Node API and a local HTTP API. There is no hosted service; it runs on your machine. It loads a p5.js sketch in headless Chromium through Playwright, seeds Math.random, replaces the clock so millis(), deltaTime and Date follow the frame number, draws every frame in order, encodes frames in a worker pool and streams them into ffmpeg.
 
 ## Usage
 
@@ -463,7 +463,7 @@ p5js-render is an open-source TypeScript tool (MIT license) with a CLI, a Node A
 
 ## Docs
 
-- [README](${REPO_URL}#readme): full CLI options, sketch guidance, library and HTTP API
+- [README](${REPO_URL}#readme): install, full CLI options and the local API server
 - [Examples](${REPO_URL}/tree/main/examples): the sketches shown on the demo site
 - [Demo site](${SITE_URL}): videos, debug views and scrubbable film strips
 
