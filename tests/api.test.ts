@@ -41,4 +41,24 @@ describe('render API validation', () => {
       error: 'Unsupported render option: p5ScriptPath'
     });
   });
+
+  it('does not let other websites call it from a browser', async () => {
+    const preflight = await fastify.inject({
+      method: 'OPTIONS',
+      url: '/render',
+      headers: {
+        origin: 'https://example.com',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'content-type'
+      }
+    });
+    const health = await fastify.inject({
+      method: 'GET',
+      url: '/health',
+      headers: { origin: 'https://example.com' }
+    });
+
+    expect(preflight.headers['access-control-allow-origin']).toBeUndefined();
+    expect(health.headers['access-control-allow-origin']).toBeUndefined();
+  });
 });

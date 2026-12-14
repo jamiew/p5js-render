@@ -1,4 +1,3 @@
-import cors from '@fastify/cors';
 import Fastify from 'fastify';
 import {
   P5Renderer,
@@ -33,9 +32,8 @@ const bodyProperties = {
   timeoutMs: { type: 'number' }
 } as const;
 
+// No CORS: web pages open in a browser must not be able to call this server.
 export const fastify = Fastify({ logger: process.env.NODE_ENV !== 'test' });
-
-await fastify.register(cors, { origin: true });
 
 fastify.post<{ Body: RenderApiRequest }>(
   '/render',
