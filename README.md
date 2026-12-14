@@ -4,6 +4,8 @@
 
 Render p5.js sketches to MP4, WebM or GIF in headless Chromium. Every frame is drawn once, in order, on a virtual clock with a seeded random generator, so the same sketch always makes the same video.
 
+It runs on your own machine. There is no hosted service; the demo site below is a static gallery of videos this tool rendered.
+
 **[Demo site: gallery, debug views, how it works and FAQ](https://jamiew.github.io/p5js-render/)**
 
 ## Quick start
@@ -42,6 +44,12 @@ For seamless loops, animate from `window.p5Render.progress`, which runs from 0 u
 | `--capture canvas\|screenshot`            | `screenshot` captures the whole page, for sketches that draw with DOM elements.       |
 | `--timeout <ms>`                          | How long `setup()` may take. Default 30000.                                           |
 | `--p5-version`, `--p5-url`, `--p5-path`   | Load a different p5 build, for example `--p5-version 1.11.13` for older sketches.     |
+
+## Local API server
+
+`pnpm start` runs a small HTTP server on `http://127.0.0.1:3000`. `POST /render` takes a JSON body with `code`, `width`, `height`, `frameRate` and `durationSeconds` and returns the frames as base64 images. `GET /health` reports that it is up. Set `PORT` to change the port.
+
+It is for local use only and is not safe to expose. Anyone who can reach it can run any sketch code on your machine, including heavy renders and scripts loaded from anywhere on the web. It has no login and no rate limit. Leave `HOST` unset so it only listens on your own machine.
 
 ## Gallery
 
